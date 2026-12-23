@@ -1,0 +1,60 @@
+TITLE="FRAPCON Plotter: User Guide"; CONTENTS="Contents"
+LEAD="This guide is for first-time users. It explains step by step how to open FRAPCON results, choose the right plot, compare runs and move the results into a report. All examples use the FRAPCON MOX sample case (MOXexample)."
+h1("What does the program do?")
+p("FRAPCON calculates the steady-state behavior of a nuclear fuel rod and writes the results to a text file with the extension <b>.plot</b>. This program reads that file and turns it into plots. It performs no fuel analysis and never changes the file; it only shows the numbers FRAPCON wrote.")
+h2("Where does the file come from?")
+p("FRAPCON writes a .plot file only if the input file contains these two entries:")
+code("FILE66='example.plot',&nbsp;&nbsp;&nbsp;(name of the file)<br/>nplot = 1,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(in the $frpcon block)")
+h1("Installing and starting")
+p("The program is a free VS Code extension and opens the plots in a tab inside VS Code. Neither Python nor a separate program (.exe) is required.")
+h2("Option A: from the Marketplace")
+steps(["Open VS Code and press <b>Ctrl+Shift+X</b> to show the Extensions panel.","Type <b>FRAPCON Plotter</b> in the search box. Select the one published by <b>Barış Kekeçoğlu</b> and click <b>Install</b>. If VS Code asks whether you trust the publisher, confirm."])
+h2("Option B: from a .vsix file you were given")
+steps(["In VS Code press <b>Ctrl+Shift+P</b>, type <b>Extensions: Install from VSIX...</b> and press Enter.","Select <b>frapcon-plotter-1.1.1.vsix</b>. It replaces an older version. Then close and reopen VS Code."])
+h2("Opening a plot")
+steps(["Open a <b>.plot</b> file and press <b>Ctrl+Shift+B</b>. The graph icon at the top right does the same.","In a FRAPCON input file (.inp) use <b>Ctrl+Alt+G</b>. The right .plot file is found from the FILE66 line.","For a separate window, right-click the plot tab and choose <b>Move into New Window</b>."])
+p("To open several runs together, select the .plot files with <b>Ctrl</b> in the file list on the left, right-click and choose <b>Open plot</b>. Marketplace page of the extension: <a href='https://marketplace.visualstudio.com/items?itemName=bariskekecoglu.frapcon-plotter' color='#1c5cab'><u>marketplace.visualstudio.com</u></a>")
+box("<b>License:</b> You may use the program free of charge and publish its plots in theses, papers and at work. Modifying the program is not permitted.")
+h1("Your first plot in five steps")
+steps([f"Open your .plot file in VS Code and press <b>Ctrl+Shift+B</b>. Later, {b('open')} in the plot tab switches to another file.",
+"Set <b>Plot</b> to <b>"+T["modes"][1]+"</b>.",f"Set <b>Y</b> to {name('Fuel Centerline Temperature')}. Each curve is a different elevation along the rod.",
+"Move the mouse over a curve. A box shows the node, the day and the value.",f"Save the picture with <b>PNG</b>, <b>PDF</b> or <b>SVG</b>, or the numbers with {b('csv')}."])
+p("If the program starts in Turkish, choose <b>English</b> in the <b>Dil / Language</b> box. Your choice is remembered.")
+h1("A tour of the plot tab",140)
+fig("main","Figure 1. The plot tab. The numbers are explained in the table below. In the MOX example the power is almost uniform along the rod, so the node curves overlap.",156*mm)
+table(["No.","Area","What it does"],[["1","File buttons","Open, reload, compare, save (CSV, GIF, PNG, PDF, SVG), summary table"],["2","Units and language","Changes the unit system and the interface language. The language is remembered."],["3","Plot, Y, X","Selects the plot type and the quantities. X can be changed only in the first plot type."],["4","Options","Logarithmic axis, power curve, difference, limit line and <b>Reset view</b>"],["5","Time","Selects the time step or plays through all steps. Disabled in plots that already show time."],["6","Plot area","Read values, zoom or rotate with the mouse."],["7","Legend","Left click hides or shows a node; right click keeps only that node."]],[.07,.23,.70])
+p("A button that appears faded is not broken; it is not used in the current plot type.")
+h2("Zooming with the mouse",48)
+table(["Action","Result"],[["Drag","Zooms to the rectangle you draw. Rotates the plot in the 3D surface."],["Shift + drag","Moves the plot."],["Wheel","Zooms in or out at the mouse position."],["Double-click","Returns to the original view, like the <b>Reset view</b> button."]],[.30,.70])
+h1("Which plot should I choose?")
+rows=[("Quantities with one value for the whole rod: burnup, plenum pressure, fission gas release.","To see the overall trend in time."),("One quantity at every elevation as a function of time.","To find the critical elevation and day."),("Distribution along the rod on the selected day.","To see the axial shape of power or temperature."),("Temperature from surface to center on the selected day.","To see the temperature drop across fuel, gap and cladding."),("Temperature of the whole rod in 3D.","To show the overall shape. Rotate it with the mouse."),("The same data as a color map.","To read values anywhere in the rod. The mouse box works here.")]
+def kinds():
+    cells=[[img(f"kind{m}",54*mm),Paragraph(f"<b>{T['modes'][m]}</b><br/>{a}<br/><font color='#1c5cab'>{c}</font>",C)] for m,(a,c) in enumerate(rows)]
+    add(Table([cells[k]+cells[k+1] for k in(0,2,4)],colWidths=[57*mm,30*mm]*2,style=[("VALIGN",(0,0),(-1,-1),"TOP"),("LEFTPADDING",(0,0),(-1,-1),2),("RIGHTPADDING",(0,0),(-1,-1),4),("BOTTOMPADDING",(0,0),(-1,-1),9)]))
+kinds()
+box("<b>What is a node?</b> FRAPCON divides the rod into segments. An <b>axial node</b> is an elevation; number 1 is at the bottom. <b>Radial nodes</b> run from the surface to the center: 1 oxide surface, 2 cladding outer surface, 3 cladding inner surface, 4 fuel surface, and the last number is the innermost fuel node. The horizontal axis is a node number, not a length.")
+h2("Which quantity answers my question?",70)
+n=name
+table(["Question","Quantity to look at"],[["How hot does the fuel get?",f"{n('Fuel Centerline Temperature')}"],["When does the gap close?",f"{n('Structural Radial Gap')} falls to zero and {n('Gap Interface Pressure')} starts to rise"],["How well does heat cross the gap?",f"{n('Gap Conductance')}"],["Why does the internal pressure rise?",f"{n('Plenum Pressure')} together with {n('Fission Gas Release')}"],["How heavily is the cladding loaded?",f"{n('Cladding Hoop Stress')} and {n('Cladding Hoop Strain')}. A negative stress is compressive."],["How far has corrosion progressed?","<b>Oxide Thickness</b> and <b>Hydrogen Concentration</b>. The name starts with the cladding alloy."]],[.40,.60])
+h1("Options that help interpretation",130)
+fig("power","Figure 2. Fuel centerline temperature with the power curve (gray), a limit line (red) and the mouse box.",150*mm)
+steps([f"{b('power')}: draws the power as a gray curve on the right axis, so you can see at once whether a temperature jump comes from a power change. Works in plots with time on the X axis. If only one node is left visible in the legend, the power of that node is drawn.",
+f"{b('limit')}: type a number and press <b>Enter</b> to draw a dashed red line. To remove it, clear the box and press Enter. Each quantity has its own limit, and it is converted together with the units.",
+f"{b('log')}: logarithmic axis for quantities that span a very wide range. If the data contain zero or negative values, the region around zero stays linear.",
+f"<b>Units</b>: {', '.join(T['systems'])}. Only the display changes, not the file."],"•")
+warn("The program does not supply design limits. Take the limit value from the criterion used in your course, design or organization.")
+h1("Comparing runs")
+steps(["Open your reference run first. Differences are taken relative to this run.",f"Click {b('compare')} and select the second file. Add more if you like.",f"If the curves are very close, tick {b('delta')}. The plot now shows \"other run minus reference run\".",f"Click {b('uncompare')} when you are done."])
+h2("Reading a comparison correctly")
+steps(["If the time steps differ, profile plots show the <b>nearest day</b> of the other run, and the mouse box states that day.","In difference mode the other run is interpolated to the days of the reference run. Sharp spikes on days when power changes quickly can come from this; do not read them as physical differences.","No curve is drawn outside the common time range.","No node-by-node difference is taken between runs with different node counts. In an overlay, too, the same node number may be a different elevation.","The 3D surface and the heat map show the reference run only."],"•")
+fig("delta","Figure 3. Difference mode: MOX run with a fill gas pressure of 300 psia minus the original example with 382 psia. Zero means that both runs give the same value on that day.",140*mm)
+h1("Summary table and saving")
+p(f"{b('summary')} lists the maximum or final value of the key quantities, with the day and axial node at which it occurs. The sign is kept in the \"{T['absmax']}\" rows: −12970 psia is the largest stress in compression.")
+fig("summary","Figure 4. Summary table. With a comparison open, each run has its own rows.",140*mm)
+table(["You want","How"],[["A picture for a report","<b>PNG</b>, <b>PDF</b> or <b>SVG</b> button. The view on the screen is saved. PDF and SVG stay sharp when enlarged."],["The numbers in the plot",f"{b('csv')}. Only visible curves are saved."],["The summary table","Save CSV in the summary table, or <b>Ctrl+C</b>. If you select text with the mouse, Ctrl+C copies only that."],["An animation for a presentation",f"{b('gif')}. Works for profiles, the 3D surface and the heat map. The <b>Speed (ms)</b> box sets the pace. The same button cancels."]],[.30,.70])
+box("<b>The CSV format follows the language.</b> The English interface uses <b>,</b> as separator and a decimal point (English Excel, Python, MATLAB). The Turkish interface uses <b>;</b> and a decimal comma (Turkish Excel). The first line of a plot CSV is the title; skip it in Python with <font name='M'>skiprows=1</font>.")
+h1("Keyboard shortcuts")
+table(["Key","Action"],[["<b>F5</b>","Reads the file again. Use it after rerunning FRAPCON; your selections are kept."],["<b>Left / Right arrow</b>","Previous or next time step"],["<b>Space</b>","Play or stop"],["<b>Enter</b>","Applies the limit you typed"],["<b>Ctrl+C</b>","Copies the table while the summary is open"]],[.25,.75])
+p("The arrow keys and Space work only in plots that have a time step. If the keys do nothing, click the plot once first.")
+h1("Troubleshooting")
+table(["What you see","Cause and solution"],[["spawn UNKNOWN or \"Part of this app has been blocked\"","The old version (1.0.3) of the extension is installed. It uses an unsigned .exe, which Windows Smart App Control blocks. Install version 1.1.0 or later; you do not need to turn the Windows protection off."],["This is not a FRAPCON .plot file","The wrong file was selected, or <b>nplot = 1</b> is missing from the input. Correct the input and run FRAPCON again."],["File not found","An input file was selected, but FRAPCON has not been run with it yet."],["Incomplete time steps skipped","FRAPCON stopped early or is still writing. Press <b>F5</b> when it finishes. If the message remains, read the error at the end of the .out file."],["Cannot write file","The same CSV may be open in Excel. Close it there and try again."],["No difference","The runs have different node counts, or the selected quantity is missing from one of them."],["Excel shows each row in a single column","The CSV was saved in the format of the other language. Change the interface language and save again."],["A curve is missing","It may be hidden in the legend. Left-click the faded entry."]],[.36,.64])

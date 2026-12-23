@@ -1,0 +1,4 @@
+eski-exe-surumu/
+*.vsix
+__pycache__/
+node_modules/

@@ -1,0 +1,6 @@
+**/*.ps1
+test.js
+rehber/**
+eski-exe-surumu/**
+*.vsix
+.vscodeignore

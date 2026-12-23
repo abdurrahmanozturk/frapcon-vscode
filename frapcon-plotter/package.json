@@ -1,0 +1,34 @@
+{
+  "name": "frapcon-plotter",
+  "displayName": "FRAPCON Plotter",
+  "description": "%description%",
+  "version": "1.1.1",
+  "publisher": "bariskekecoglu",
+  "license": "SEE LICENSE IN LICENSE",
+  "engines": { "vscode": "^1.80.0" },
+  "categories": ["Visualization"],
+  "keywords": ["FRAPCON", "nuclear fuel", "fuel rod", "plot", "burnup"],
+  "icon": "icon.png",
+  "main": "./extension.js",
+  "extensionKind": ["ui"],
+  "capabilities": { "untrustedWorkspaces": { "supported": true }, "virtualWorkspaces": false },
+  "contributes": {
+    "commands": [
+      { "command": "frapconPlotter.open", "category": "FRAPCON", "title": "%open%", "icon": { "light": "media/plot-light.svg", "dark": "media/plot-dark.svg" } },
+      { "command": "frapconPlotter.choose", "category": "FRAPCON", "title": "%choose%" },
+      { "command": "frapconPlotter.guide", "category": "FRAPCON", "title": "%guide%" }
+    ],
+    "menus": {
+      "editor/title": [
+        { "command": "frapconPlotter.open", "when": "resourceExtname == .plot || resourceLangId == frapcon", "group": "navigation" }
+      ],
+      "explorer/context": [
+        { "command": "frapconPlotter.open", "when": "resourceExtname == .plot || resourceExtname == .inp", "group": "navigation@100" }
+      ]
+    },
+    "keybindings": [
+      { "command": "frapconPlotter.open", "key": "ctrl+shift+b", "when": "resourceExtname == .plot" },
+      { "command": "frapconPlotter.open", "key": "ctrl+alt+g", "when": "resourceExtname == .plot || resourceExtname == .inp" }
+    ]
+  }
+}

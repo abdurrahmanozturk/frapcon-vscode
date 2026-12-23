@@ -1,0 +1,6 @@
+{
+  "description": "Plot FRAPCON-3.4a .plot results: axial and radial profiles, heat map, run comparison, summary table, CSV and GIF export. No Python or .exe required.",
+  "open": "Open plot",
+  "choose": "Choose a .plot file...",
+  "guide": "Open user guide (PDF)"
+}

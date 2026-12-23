@@ -1,0 +1,6 @@
+{
+  "description": "FRAPCON-3.4a .plot sonuçlarını çizer: eksenel ve radyal profil, ısı haritası, koşu karşılaştırma, özet tablosu, CSV ve GIF. Python ya da .exe gerekmez.",
+  "open": "Grafiği aç",
+  "choose": ".plot dosyası seç...",
+  "guide": "Kullanıcı rehberini aç (PDF)"
+}
